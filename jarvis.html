@@ -494,6 +494,97 @@ body::after{
 @keyframes micring{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .vo-mic-label{font-size:8px;color:var(--muted);letter-spacing:2px;position:relative;z-index:10}
 #orbCanvas{display:block;width:260px;height:260px;position:relative;z-index:1;pointer-events:none}
+
+/* ═══════════════════════════════
+   TERMINAL PANEL
+═══════════════════════════════ */
+.term-output{
+  flex:1;overflow-y:auto;padding:10px;
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  line-height:1.5;word-break:break-all;
+  background:rgba(1,4,10,0.95)
+}
+.term-output::-webkit-scrollbar{width:2px}
+.term-output::-webkit-scrollbar-thumb{background:rgba(0,229,255,0.2);border-radius:2px}
+.term-welcome{color:var(--muted);font-size:10px;padding:4px 0 8px;border-bottom:1px solid var(--border2);margin-bottom:8px}
+.term-block{margin-bottom:10px}
+.term-cmd-line{color:var(--c);font-size:10px;margin-bottom:2px;display:flex;gap:6px;align-items:center}
+.term-cmd-line .tcwd{color:var(--amber);font-size:9px}
+.term-cmd-line .tcmd{color:var(--c)}
+.term-stdout{color:var(--text);white-space:pre-wrap;font-size:10px;opacity:.85}
+.term-stderr{color:var(--red);white-space:pre-wrap;font-size:10px;opacity:.85}
+.term-exit{font-size:8px;margin-top:2px}
+.term-exit.ok{color:var(--green)}
+.term-exit.err{color:var(--red)}
+.term-input-area{
+  flex-shrink:0;padding:6px 10px 10px;
+  background:rgba(1,8,18,0.98);border-top:1px solid var(--border)
+}
+.term-cwd{font-size:8px;color:var(--amber);letter-spacing:1px;margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.term-input-row{display:flex;gap:6px;align-items:center}
+.term-prompt{color:var(--c);font-size:14px;font-weight:bold}
+.term-field{
+  flex:1;background:rgba(3,15,32,0.95);border:1px solid var(--border);
+  color:var(--text);font-family:'Share Tech Mono',monospace;font-size:12px;
+  padding:7px 10px;outline:none;
+  clip-path:polygon(4px 0,100% 0,100% calc(100% - 4px),calc(100% - 4px) 100%,0 100%,0 4px)
+}
+.term-field:focus{border-color:var(--c);box-shadow:0 0 8px rgba(0,229,255,0.15)}
+
+/* ═══════════════════════════════
+   FILE MANAGER PANEL
+═══════════════════════════════ */
+.fm-toolbar{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 10px;background:rgba(1,8,18,0.98);
+  border-bottom:1px solid var(--border);flex-shrink:0
+}
+.fm-path{
+  font-size:9px;color:var(--amber);letter-spacing:1px;
+  flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-right:8px
+}
+.fm-actions{display:flex;gap:4px}
+.fm-list{
+  flex:1;overflow-y:auto;padding:6px;
+  display:flex;flex-direction:column;gap:2px
+}
+.fm-list::-webkit-scrollbar{width:2px}
+.fm-list::-webkit-scrollbar-thumb{background:rgba(0,229,255,0.2);border-radius:2px}
+.fm-item{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 10px;cursor:pointer;
+  background:rgba(3,15,32,0.6);border:1px solid var(--border2);
+  transition:.15s;font-size:11px;
+  clip-path:polygon(0 0,calc(100% - 6px) 0,100% 6px,100% 100%,0 100%)
+}
+.fm-item:active{transform:scale(.98)}
+.fm-item:hover,.fm-item:active{border-color:var(--c);background:rgba(0,229,255,0.06)}
+.fm-item-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.fm-item-name{flex:1;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'Rajdhani',sans-serif;font-weight:500}
+.fm-item-size{font-size:8px;color:var(--muted);letter-spacing:1px;flex-shrink:0}
+.fm-item.dir .fm-item-name{color:var(--c)}
+
+/* File Editor */
+.fm-editor{
+  position:absolute;inset:0;z-index:20;
+  display:flex;flex-direction:column;
+  background:var(--bg)
+}
+.fm-editor-header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 10px;border-bottom:1px solid var(--border);
+  background:rgba(1,8,18,0.98);flex-shrink:0
+}
+.fm-editor-name{font-size:10px;color:var(--c);letter-spacing:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;margin-right:8px}
+.fm-editor-textarea{
+  flex:1;width:100%;padding:10px;
+  background:rgba(1,4,10,0.95);color:var(--text);
+  border:none;outline:none;resize:none;
+  font-family:'Share Tech Mono',monospace;font-size:11px;line-height:1.5;
+  -webkit-text-size-adjust:none
+}
+.fm-editor-textarea::-webkit-scrollbar{width:2px}
+.fm-editor-textarea::-webkit-scrollbar-thumb{background:rgba(0,229,255,0.2);border-radius:2px}
 </style>
 </head>
 <body>
@@ -592,13 +683,17 @@ body::after{
     <svg class="ntab-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
     <span class="ntab-label">COMM</span>
   </div>
+  <div class="ntab" onclick="switchTab('term',this)">
+    <svg class="ntab-icon" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+    <span class="ntab-label">TERM</span>
+  </div>
+  <div class="ntab" onclick="switchTab('files',this)">
+    <svg class="ntab-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+    <span class="ntab-label">FILES</span>
+  </div>
   <div class="ntab" onclick="switchTab('tasks',this)">
     <svg class="ntab-icon" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
     <span class="ntab-label">OPS</span>
-  </div>
-  <div class="ntab" onclick="switchTab('files',this)">
-    <svg class="ntab-icon" viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
-    <span class="ntab-label">DATA</span>
   </div>
   <div class="ntab" onclick="switchTab('dash',this)">
     <svg class="ntab-icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -645,24 +740,71 @@ body::after{
     </div>
   </div>
 
+  <!-- TERMINAL -->
+  <div class="panel" id="panel-term">
+    <div class="term-output" id="termOutput">
+      <div class="term-welcome">
+        <span style="color:var(--c)">J.A.R.V.I.S TERMINAL</span> — Contrôle distant activé<br>
+        <span style="color:var(--muted)">Tapez une commande ci-dessous. Timeout: 30s.</span>
+      </div>
+    </div>
+    <div class="term-input-area">
+      <div class="term-cwd" id="termCwd">~</div>
+      <div class="term-input-row">
+        <span class="term-prompt">❯</span>
+        <input type="text" id="termInput" class="term-field" placeholder="commande..." onkeydown="if(event.key==='Enter')execTerm()" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <div class="btn-hud" onclick="execTerm()" style="width:32px;height:32px">
+          <svg viewBox="0 0 24 24" style="width:13px;height:13px"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILE MANAGER -->
+  <div class="panel" id="panel-files">
+    <div class="fm-toolbar">
+      <div class="fm-path" id="fmPath">~</div>
+      <div class="fm-actions">
+        <div class="btn-hud" onclick="fmUp()" style="width:28px;height:28px" title="Dossier parent">
+          <svg viewBox="0 0 24 24" style="width:12px;height:12px"><polyline points="18 15 12 9 6 15"/></svg>
+        </div>
+        <div class="btn-hud" onclick="fmRefresh()" style="width:28px;height:28px" title="Rafraîchir">
+          <svg viewBox="0 0 24 24" style="width:12px;height:12px"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </div>
+        <div class="btn-hud" onclick="fmHome()" style="width:28px;height:28px" title="Home">
+          <svg viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="fm-list" id="fmList">
+      <div class="empty">
+        <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <p>CONNEXION AU SERVEUR...</p>
+      </div>
+    </div>
+    <!-- File editor overlay -->
+    <div class="fm-editor" id="fmEditor" style="display:none">
+      <div class="fm-editor-header">
+        <div class="fm-editor-name" id="fmEditorName">fichier.txt</div>
+        <div style="display:flex;gap:5px">
+          <div class="btn-hud" onclick="fmSaveFile()" style="width:28px;height:28px;background:rgba(0,255,136,0.15);border-color:var(--green)">
+            <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--green)"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
+          </div>
+          <div class="btn-hud" onclick="fmCloseEditor()" style="width:28px;height:28px;background:rgba(255,34,68,0.15);border-color:var(--red)">
+            <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:var(--red)"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </div>
+        </div>
+      </div>
+      <textarea id="fmEditorContent" class="fm-editor-textarea" spellcheck="false"></textarea>
+    </div>
+  </div>
+
   <!-- TASKS / OPS -->
   <div class="panel" id="panel-tasks">
     <div class="tasks-scroll" id="tasksScroll">
       <div class="empty" id="emptyTasks">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         <p>AUCUNE OPÉRATION EN COURS</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- FILES / DATA -->
-  <div class="panel" id="panel-files">
-    <div class="files-scroll">
-      <div class="files-grid" id="filesGrid">
-        <div class="empty" style="grid-column:span 2">
-          <svg viewBox="0 0 24 24"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
-          <p>AUCUN FICHIER</p>
-        </div>
       </div>
     </div>
   </div>
@@ -1344,6 +1486,217 @@ async function sendVoiceMessage(text) {
     tEl.remove();
     return 'Connexion impossible. Configure l\'URL Railway.';
   }
+}
+
+// ══════════════════════════════════════════
+// LOCAL SERVER — REMOTE CONTROL
+// ══════════════════════════════════════════
+const LOCAL_API = location.origin; // auto-detect: works when served by server.py
+let termCwd = '~';
+let fmCurrentPath = '~';
+let fmEditorPath = '';
+let termHistory = [];
+let termHistoryIdx = -1;
+
+// Detect server on load
+(async function initRemote() {
+  try {
+    const res = await fetch(LOCAL_API + '/api/info');
+    const info = await res.json();
+    termCwd = info.home;
+    fmCurrentPath = info.home;
+    document.getElementById('termCwd').textContent = termCwd;
+    fmLoadDir(fmCurrentPath);
+  } catch {
+    // Not served by local server — features will show error
+  }
+})();
+
+// ── TERMINAL ──
+async function execTerm() {
+  const inp = document.getElementById('termInput');
+  const cmd = inp.value.trim();
+  if (!cmd) return;
+  inp.value = '';
+
+  termHistory.unshift(cmd);
+  termHistoryIdx = -1;
+
+  // Handle cd locally
+  if (cmd.startsWith('cd ')) {
+    const dir = cmd.slice(3).trim();
+    try {
+      const res = await fetch(LOCAL_API + '/api/exec', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({command: `cd ${dir} && pwd`, cwd: termCwd})
+      });
+      const data = await res.json();
+      if (data.returncode === 0) {
+        termCwd = data.stdout.trim();
+        document.getElementById('termCwd').textContent = termCwd;
+        appendTermBlock(cmd, '', '', 0);
+      } else {
+        appendTermBlock(cmd, '', data.stderr || 'Dossier introuvable', 1);
+      }
+    } catch(e) {
+      appendTermBlock(cmd, '', '⚠ SERVEUR LOCAL NON CONNECTÉ — Lance server.py sur ton ordi', -1);
+    }
+    return;
+  }
+
+  if (cmd === 'clear') {
+    document.getElementById('termOutput').innerHTML = '';
+    return;
+  }
+
+  appendTermBlock(cmd, '⏳ Exécution...', '', null);
+
+  try {
+    const res = await fetch(LOCAL_API + '/api/exec', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({command: cmd, cwd: termCwd})
+    });
+    const data = await res.json();
+    // Remove the "executing" placeholder
+    const output = document.getElementById('termOutput');
+    output.lastElementChild?.remove();
+    appendTermBlock(cmd, data.stdout, data.stderr, data.returncode);
+  } catch(e) {
+    const output = document.getElementById('termOutput');
+    output.lastElementChild?.remove();
+    appendTermBlock(cmd, '', '⚠ SERVEUR LOCAL NON CONNECTÉ\nLance: python3 server.py sur ton ordi', -1);
+  }
+}
+
+function appendTermBlock(cmd, stdout, stderr, code) {
+  const output = document.getElementById('termOutput');
+  const block = document.createElement('div');
+  block.className = 'term-block';
+  let html = `<div class="term-cmd-line"><span class="tcwd">${escHtml(termCwd.replace(/^\/home\/[^/]+/, '~'))}</span> <span class="tcmd">❯ ${escHtml(cmd)}</span></div>`;
+  if (stdout) html += `<div class="term-stdout">${escHtml(stdout)}</div>`;
+  if (stderr) html += `<div class="term-stderr">${escHtml(stderr)}</div>`;
+  if (code !== null) {
+    html += `<div class="term-exit ${code === 0 ? 'ok' : 'err'}">[exit ${code}]</div>`;
+  }
+  block.innerHTML = html;
+  output.appendChild(block);
+  output.scrollTop = output.scrollHeight;
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// Terminal history navigation
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('termInput')?.addEventListener('keydown', e => {
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (termHistoryIdx < termHistory.length - 1) {
+        termHistoryIdx++;
+        e.target.value = termHistory[termHistoryIdx];
+      }
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      if (termHistoryIdx > 0) {
+        termHistoryIdx--;
+        e.target.value = termHistory[termHistoryIdx];
+      } else {
+        termHistoryIdx = -1;
+        e.target.value = '';
+      }
+    }
+  });
+});
+
+// ── FILE MANAGER ──
+async function fmLoadDir(path) {
+  try {
+    const res = await fetch(LOCAL_API + `/api/files?path=${encodeURIComponent(path)}`);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    fmCurrentPath = data.path;
+    document.getElementById('fmPath').textContent = fmCurrentPath.replace(/^\/home\/[^/]+/, '~');
+    const list = document.getElementById('fmList');
+    if (data.items.length === 0) {
+      list.innerHTML = '<div class="empty"><p>DOSSIER VIDE</p></div>';
+      return;
+    }
+    list.innerHTML = data.items.map(item => {
+      const icon = item.is_dir ? '📁' : getFileIcon(item.name);
+      const size = item.is_dir ? '' : formatSize(item.size);
+      return `<div class="fm-item ${item.is_dir ? 'dir' : ''}" onclick="${item.is_dir ? `fmLoadDir('${escAttr(item.path)}')` : `fmOpenFile('${escAttr(item.path)}','${escAttr(item.name)}')`}">
+        <div class="fm-item-icon">${icon}</div>
+        <div class="fm-item-name">${escHtml(item.name)}</div>
+        <div class="fm-item-size">${size}</div>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    document.getElementById('fmList').innerHTML = `<div class="empty"><p>⚠ ${escHtml(e.message || 'SERVEUR NON CONNECTÉ')}</p><p style="font-size:8px;margin-top:4px">Lance: python3 server.py</p></div>`;
+  }
+}
+
+function fmUp() {
+  const parent = fmCurrentPath.split('/').slice(0, -1).join('/') || '/';
+  fmLoadDir(parent);
+}
+function fmRefresh() { fmLoadDir(fmCurrentPath); }
+function fmHome() { fmLoadDir('~'); }
+
+async function fmOpenFile(path, name) {
+  try {
+    const res = await fetch(LOCAL_API + `/api/file?path=${encodeURIComponent(path)}`);
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    fmEditorPath = path;
+    document.getElementById('fmEditorName').textContent = name;
+    document.getElementById('fmEditorContent').value = data.content;
+    document.getElementById('fmEditor').style.display = 'flex';
+  } catch(e) {
+    showToast('IMPOSSIBLE D\'OUVRIR: ' + (e.message || 'erreur'));
+  }
+}
+
+async function fmSaveFile() {
+  try {
+    const content = document.getElementById('fmEditorContent').value;
+    const res = await fetch(LOCAL_API + '/api/file/save', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({path: fmEditorPath, content})
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error);
+    showToast('FICHIER SAUVEGARDÉ ✓');
+  } catch(e) {
+    showToast('ERREUR: ' + (e.message || 'échec sauvegarde'));
+  }
+}
+
+function fmCloseEditor() {
+  document.getElementById('fmEditor').style.display = 'none';
+}
+
+function getFileIcon(name) {
+  const ext = name.split('.').pop().toLowerCase();
+  const icons = {
+    py:'🐍', js:'📜', ts:'📜', html:'🌐', css:'🎨', json:'📋',
+    md:'📝', txt:'📄', sh:'⚡', yml:'⚙️', yaml:'⚙️', toml:'⚙️',
+    png:'🖼️', jpg:'🖼️', jpeg:'🖼️', gif:'🖼️', svg:'🖼️',
+    mp3:'🎵', mp4:'🎬', zip:'📦', gz:'📦', tar:'📦',
+    pdf:'📕', doc:'📘', xls:'📊', csv:'📊'
+  };
+  return icons[ext] || '📄';
+}
+
+function formatSize(bytes) {
+  if (!bytes) return '';
+  if (bytes < 1024) return bytes + ' B';
+  if (bytes < 1048576) return (bytes/1024).toFixed(1) + ' KB';
+  return (bytes/1048576).toFixed(1) + ' MB';
+}
+
+function escAttr(s) {
+  return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");
 }
 
 function speakTextOverlay(text) {
